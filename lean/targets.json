@@ -24,6 +24,30 @@
           "value": "七元素情形拓展了 Ma 论文已证明的范围。七元素子集中，同一个循环子群最多可由七个成员分别生成，因此排列还需处理大小为五、六和七的生成元等价类。"
         }
       },
+      "review": {
+        "boundary_cases": "The order condition includes both endpoints two and eight and allows the identity. The powers at indices zero and six have exponents one and seven. A group with fewer than seven elements has no eligible subset.",
+        "correspondence": {
+          "conclusion": "There exists an enumeration of the subset for which raising its element at each position to that one-based index gives seven pairwise distinct elements of G.",
+          "correspondence": "The equivalence with Fin 7 gives precisely a bijective enumeration. The map exponentiates each element by i.val + 1, and injectivity expresses distinct powers at different positions.",
+          "definitions": "Finite supplies a finite carrier with a Group structure, Finset G represents its subsets, orderOf is the group element order, and the membership subtype is the chosen set as a type.",
+          "hypotheses": "The group is finite, the subset has seven distinct members, and no ambient element has any order from two through eight inclusive.",
+          "reviewer": "site-review-czTvnIT8dmp2HERfJFjJ6BuDpgjZjg0rGXjPXSYpcQI",
+          "scope": "This is the full seven-element finite-group case in the last paragraph of §9. The class-size-four extension of Theorem 1.1 and the general arbitrary-group conjecture have their own scopes.",
+          "source_statement": "Ma, arXiv:2611.13582v1, §9, p. 16, final paragraph, first sentence, identifies n = 7 as the next unresolved finite-group case. Section 1, p. 1, gives Sun’s assertion to specialize."
+        },
+        "dependencies": "The correspondence uses §1 and §9 of the fixed Ma preprint and the Mathlib notions of group, finiteness, element order and finite set cardinality. The proof imports the separate pinned TrureTuring declaration.",
+        "domains": "The domains are finite multiplicative groups, their finite subsets, natural element orders, and the seven zero-based enumeration positions. Finite groups on larger universes have isomorphic representatives in Type.",
+        "evidence": {
+          "audit_sha256": "0745f681419e47795d95395fae85b6ad39b4b58a2ebee4b244f21b2144f602ee",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3524a2364c7c65fef01de5dc940c7a195da9e407f44527f0f3d4ff9807c5bd46"
+        },
+        "nonvacuity": "The cyclic group of order eleven has no excluded element orders and has seven-element subsets both with and without the identity.",
+        "preparer": "site-publication-622693d0e2b73f1a60924ac07348038ded81a04c",
+        "reviewer": "site-review-czTvnIT8dmp2HERfJFjJ6BuDpgjZjg0rGXjPXSYpcQI",
+        "source_sha256": "e9dedb9693c7bc5acd787d4b373ab54806a1d2166f64b99ecf6d187ac7eb8340",
+        "target_digest": "2ca9b7358b632ff2b9483004d94ccf50c138ae9a8517095b528ef81d5504656e"
+      },
       "source": {
         "authors": [
           "Dingying Ma"
@@ -34,7 +58,7 @@
         "revision": "622693d0e2b73f1a60924ac07348038ded81a04c",
         "sha256": "e9dedb9693c7bc5acd787d4b373ab54806a1d2166f64b99ecf6d187ac7eb8340"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2ca9b7358b632ff2b9483004d94ccf50c138ae9a8517095b528ef81d5504656e"
     }
   }
