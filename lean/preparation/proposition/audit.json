@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The trivial group satisfies finiteness and the order exclusion. Cardinality less than seven makes the subset premise impossible, as in the original problem.",
+      "clause": "finite-group",
+      "conclusion": "For each finite group satisfying the order premise, each subset of cardinality seven must have a bijective enumeration with distinct selected powers.",
+      "definitions": "Mathlib Group provides a multiplicative group, and Finite asserts finiteness of its carrier. Every finite group can be transported to a carrier Fin m in Type by a group isomorphism.",
+      "dependencies": "Ma §1 gives the group law setting and §9 explicitly fixes the finite-group branch. The frozen target uses the Mathlib Group and Finite classes.",
+      "hypotheses": "Finiteness is stipulated in the domain. The order and subset conditions are separate premises, and the group structure permits noncommutative multiplication.",
+      "nonvacuity": "The cyclic group of order eleven has only orders one and eleven, so its carrier admits a seven-element subset under all the premises.",
+      "quantifiers": "The outer binder ranges over each carrier equipped with a group structure and a finiteness instance, followed by every finite subset of that carrier.",
+      "scope_and_credit": "Sun posed the arbitrary-group conjecture cited in Ma §1. Ma §9 singles out its finite-group specialization at seven, which fixes the domain recorded here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The subset can contain the identity, and any cardinality other than seven makes this implication premise fail.",
+      "clause": "seven-element-subset",
+      "conclusion": "The enumeration uses the membership subtype for that very same subset, so none of the chosen seven elements can be omitted or repeated.",
+      "definitions": "A Finset G has distinct members in G, and A.card counts its members. Since the ambient group is finite, every mathematical subset is representable this way.",
+      "dependencies": "The subset and cardinality come from the opening paragraph of §1 with n fixed by §9. Finset membership and cardinality encode those data.",
+      "hypotheses": "The equality A.card = 7 restricts the selected subset to exactly seven members. The ambient group can have any size compatible with the premises.",
+      "nonvacuity": "In the cyclic group of order eleven, the identity and six successive nonidentity powers of a generator are seven distinct admissible members.",
+      "quantifiers": "For every group in the domain the target quantifies over all Finset G values and makes the assertion conditional on the given subset having cardinality seven.",
+      "scope_and_credit": "Ma’s fixed-size case has no bound on the number of members generating one cyclic subgroup. The size-four question in Remark 2.2 and §9 adds such a bound and quantifies over all positive sizes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The orders two and eight are both excluded. The identity has order one and satisfies every inequality in the premise.",
+      "clause": "excluded-element-orders",
+      "conclusion": "This is a premise for the positive existence statement. Its role is to specify exactly which group structures the requirement applies to.",
+      "definitions": "Mathlib orderOf x is the least positive exponent returning the identity for x of finite order. Every x in a finite group has finite order.",
+      "dependencies": "The order range is stated in Ma §1 when recalling Sun’s conjecture. Mathlib GroupTheory.OrderOfElement supplies orderOf in the frozen target.",
+      "hypotheses": "The universal premise checks all elements of G. The endpoints are two and n plus one at n = 7, which gives eight.",
+      "nonvacuity": "In the cyclic group of prime order eleven, all nonidentity elements have order eleven. It therefore satisfies the premise for every element and every excluded order.",
+      "quantifiers": "For each ambient element x and every natural number k between two and eight inclusive, the target demands that the order of x differ from k.",
+      "scope_and_credit": "Sun’s order interval is specialized at the value n = 7 identified by Ma. It concerns the entire group even when the chosen subset omits some of its elements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Whichever of the seven positive exponents is assigned to the identity, that power equals one. In an admissible group a nonidentity element cannot have a positive power of exponent at most seven equal to one, since its order would divide that exponent.",
+      "clause": "identity-permitted",
+      "conclusion": "When the identity lies in A, the enumeration includes it exactly once and its selected power must be distinct from the other selected powers.",
+      "definitions": "The identity is the element 1 of the Group structure, and its element order is one. Finset G permits this element as a member.",
+      "dependencies": "The source in §1 quantifies over every n-element subset of G. The target uses membership in A and the group order function with that same scope.",
+      "hypotheses": "The subset premise checks its size and the order premise excludes only orders two through eight. Together they allow membership of 1.",
+      "nonvacuity": "In a cyclic group of order eleven with generator g, the elements 1, g, g squared through g to the sixth give an allowed subset containing the identity.",
+      "quantifiers": "Every seven-element subset of an admissible group is allowed, including each such subset containing the identity.",
+      "scope_and_credit": "The frozen manuscript states the allowance explicitly. It follows from Sun’s unrestricted subset quantifier as recalled by Ma and the order interval Ma specializes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain has exactly seven indices, zero through six. They represent the first through seventh positions in the paper.",
+      "clause": "bijective-enumeration",
+      "conclusion": "The chosen bijection enumerates every member and is bound outside the injectivity predicate on the powers, so one enumeration works simultaneously throughout.",
+      "definitions": "Equiv maps Fin 7 bijectively onto the subtype whose values are precisely the members of A. Thus each element of A appears once.",
+      "dependencies": "The ordering of A occurs in the opening paragraph of Ma §1. Equiv, Fin and the subtype implement that ordering in Lean.",
+      "hypotheses": "The equality A.card = 7 ensures that the enumeration domain and the member subtype have the same size. The group order premise governs the existence of a good ordering.",
+      "nonvacuity": "Any seven-element subset has some bijection from Fin 7 by its cardinality. The conjecture asks for a bijection that also makes the prescribed powers distinct.",
+      "quantifiers": "For each admissible pair G and A, the assertion existentially chooses one full enumeration that can depend on both the group and the subset.",
+      "scope_and_credit": "The positive existential in Sun’s general statement is kept when fixing Ma’s seven-element case. This Lean proposition is the object of the separate formal proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index zero uses exponent one and the index six uses exponent seven. Equal indices pose no condition on distinctness of two positions.",
+      "clause": "pairwise-distinct-powers",
+      "conclusion": "The target asserts the existence of an enumeration with pairwise distinct selected powers a₁, a₂² through a₇⁷. The proposed solution directly proves this positive assertion.",
+      "definitions": "The natural exponent i.val + 1 converts zero-based indexing to one-based exponentiation in G, giving exactly the exponents one through seven.",
+      "dependencies": "Ma §1 states the distinctness of the displayed powers. The frozen Lean conclusion uses natural group powers and Function.Injective to express it.",
+      "hypotheses": "The predicate uses the same enumeration chosen under the group-wide order exclusion and the seven-element cardinality assumption.",
+      "nonvacuity": "For A consisting of the first seven coordinate generators in a product of seven cyclic groups of order eleven, the selected powers are distinct by their different supports.",
+      "quantifiers": "For the chosen enumeration, Function.Injective checks every pair of indices in Fin 7, requiring equality of their selected powers to imply equality of indices.",
+      "scope_and_credit": "This is the conclusion of Sun’s conjecture specialized at seven. Ma identifies the case in §9, and the pinned TrureTuring theorem proves it in full.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Seven is the case specified at the start of the last paragraph of §9. The next sentence asks the separate question extending the class bound from three to four in Theorem 1.1.",
+      "clause": "source-and-scope",
+      "conclusion": "The positive target asks for a bijective ordering with pairwise distinct powers. Ma’s Theorems 1.2 to 1.4 establish the preceding finite cases and §9 gives the seven-element case as unresolved in this version.",
+      "definitions": "Unrestricted in the finite-group case means every seven-element subset with the stated ambient order exclusion is covered, irrespective of its partition by generated cyclic subgroup.",
+      "dependencies": "The attribution follows Ma §1 and §9 and Ma’s reference [2] to Sun, Conjecture 4.1. TrureTuring’s proof is recorded independently at its pinned commit.",
+      "hypotheses": "The frozen target requires a finite group, exactly seven subset members and the complete exclusion of orders two through eight. Ma applies that interval through Sun’s statement in §1.",
+      "nonvacuity": "The cyclic group of order eleven has only orders one and eleven, so its carrier admits a seven-element subset under all the premises.",
+      "quantifiers": "The target fixes the subset size at seven and then covers every finite group and every admissible subset with that cardinality.",
+      "scope_and_credit": "Zhi-Wei Sun proposed the general conjecture. Dingying Ma identified the seven-element finite-group case. TrureTuring supplies the formal proof of that complete specialized assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3524a2364c7c65fef01de5dc940c7a195da9e407f44527f0f3d4ff9807c5bd46",
+  "repository": "lean4human/L4H-20261209-093639-F15C-MaDistinctPowersSeven",
+  "reviewer_operation": "site-review-czTvnIT8dmp2HERfJFjJ6BuDpgjZjg0rGXjPXSYpcQI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening paragraph of §1 states Sun’s general power conjecture, including its whole-group order exclusion, universal choice of subset and existential ordering with distinct powers. The first sentence of the final paragraph of §9 singles out the full finite-group case at seven. Specializing gives precisely the frozen README and Lean quantifiers, cardinality and inclusive order bounds, with every element of the selected subset enumerated exactly once. The remaining sentences of that paragraph and Remark 2.2 concern the class-size-four extension of Theorem 1.1. Theorems 1.2–1.4 and Appendix A address smaller sizes, and Ma’s v1 leaves this seven-element case open. The pinned TrureTuring theorem later proves the same positive assertion with all eligible groups and subsets in scope.",
+  "source_digest": "e9dedb9693c7bc5acd787d4b373ab54806a1d2166f64b99ecf6d187ac7eb8340",
+  "target_id": "proposition"
+}

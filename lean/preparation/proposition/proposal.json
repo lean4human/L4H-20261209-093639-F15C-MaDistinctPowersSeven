@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite group",
+      "id": "finite-group",
+      "lean_fragment": "∀ (G : Type) [Group G] [Finite G] (A : Finset G),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $A\\subseteq G$ have $|A|=7$.",
+      "id": "seven-element-subset",
+      "lean_fragment": "(A : Finset G),\n    A.card = 7 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "no elements of orders $2,3,\\ldots,8$",
+      "id": "excluded-element-orders",
+      "lean_fragment": "(∀ (x : G) (k : ℕ), 2 ≤ k → k ≤ 8 → orderOf x ≠ k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The subset $A$ may contain the identity.",
+      "id": "identity-permitted",
+      "lean_fragment": "∀ (G : Type) [Group G] [Finite G] (A : Finset G),\n    A.card = 7 →\n    (∀ (x : G) (k : ℕ), 2 ≤ k → k ≤ 8 → orderOf x ≠ k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist an enumeration $a_1,\\ldots,a_7$ of $A$",
+      "id": "bijective-enumeration",
+      "lean_fragment": "∃ a : Fin 7 ≃ {x : G // x ∈ A},",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a_1,a_2^2,\\ldots,a_7^7$ are pairwise distinct?",
+      "id": "pairwise-distinct-powers",
+      "lean_fragment": "Function.Injective (fun i : Fin 7 => (a i : G) ^ (i.val + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Section 9, p. 16, singles out the unrestricted finite-group case $n=7$ of Sun’s conjecture, as stated in Section 1, p. 1.",
+      "id": "source-and-scope",
+      "lean_fragment": "/-- Ma's unrestricted seven-element distinct-powers question from Section 9. -/",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-622693d0e2b73f1a60924ac07348038ded81a04c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target uses a finite group and a finite subset of cardinality seven, and states the required enumeration and power distinctness using an equivalence and an injective map.",
+      "credit": "Zhi-Wei Sun proposed the general conjecture in Conjecture 4.1. Dingying Ma identified the seven-element finite-group case in arXiv:2611.13582v1, §9, p. 16. The pinned TrureTuring result proves this case.",
+      "motivation": "Ma established the finite-group cases of sizes four, five and six. At seven, one generated cyclic subgroup can account for five, six or all seven members of the subset.",
+      "statement": "Let $G$ be a finite group with no elements of orders $2,3,\\ldots,8$, and let $A\\subseteq G$ have $|A|=7$. Does there exist an enumeration $a_1,\\ldots,a_7$ of $A$ such that $a_1,a_2^2,\\ldots,a_7^7$ are pairwise distinct?",
+      "title": "Sun’s distinct-powers conjecture for seven-element subsets of finite groups"
+    },
+    "zh": {
+      "contribution": "Lean 目标量化有限群及其中恰有七个元素的子集，用双射枚举全部元素，并用幂映射的单射性表达各位置取幂后两两不同。",
+      "credit": "孙智伟在猜想 4.1 中提出一般命题。Dingying Ma 在 arXiv:2611.13582v1 第 16 页第 9 节指出七元素有限群情形。TrureTuring 的固定声明证明这一情形。",
+      "motivation": "Ma 在原文中证明了有限群的四、五、六元素情形。到了七元素情形，同一个循环子群可以由子集中五个、六个或全部七个元素生成。",
+      "statement": "设 $G$ 为有限群，其中没有阶为 $2,3,\\ldots,8$ 的元素，且 $A\\subseteq G$ 满足 $|A|=7$。是否存在 $A$ 的一个枚举 $a_1,\\ldots,a_7$，使得 $a_1,a_2^2,\\ldots,a_7^7$ 两两不同？",
+      "title": "孙智伟的互异幂猜想（有限群的七元素子集）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-093639-F15C-MaDistinctPowersSeven",
+  "review_scope": {
+    "boundary_cases": "The order condition includes both endpoints two and eight and allows the identity. The powers at indices zero and six have exponents one and seven. A group with fewer than seven elements has no eligible subset.",
+    "correspondence": {
+      "conclusion": "There exists an enumeration of the subset for which raising its element at each position to that one-based index gives seven pairwise distinct elements of G.",
+      "correspondence": "The equivalence with Fin 7 gives precisely a bijective enumeration. The map exponentiates each element by i.val + 1, and injectivity expresses distinct powers at different positions.",
+      "definitions": "Finite supplies a finite carrier with a Group structure, Finset G represents its subsets, orderOf is the group element order, and the membership subtype is the chosen set as a type.",
+      "hypotheses": "The group is finite, the subset has seven distinct members, and no ambient element has any order from two through eight inclusive.",
+      "reviewer": "site-review-czTvnIT8dmp2HERfJFjJ6BuDpgjZjg0rGXjPXSYpcQI",
+      "scope": "This is the full seven-element finite-group case in the last paragraph of §9. The class-size-four extension of Theorem 1.1 and the general arbitrary-group conjecture have their own scopes.",
+      "source_statement": "Ma, arXiv:2611.13582v1, §9, p. 16, final paragraph, first sentence, identifies n = 7 as the next unresolved finite-group case. Section 1, p. 1, gives Sun’s assertion to specialize."
+    },
+    "dependencies": "The correspondence uses §1 and §9 of the fixed Ma preprint and the Mathlib notions of group, finiteness, element order and finite set cardinality. The proof imports the separate pinned TrureTuring declaration.",
+    "domains": "The domains are finite multiplicative groups, their finite subsets, natural element orders, and the seven zero-based enumeration positions. Finite groups on larger universes have isomorphic representatives in Type.",
+    "nonvacuity": "The cyclic group of order eleven has no excluded element orders and has seven-element subsets both with and without the identity.",
+    "preparer": "site-publication-622693d0e2b73f1a60924ac07348038ded81a04c",
+    "reviewer": "site-review-czTvnIT8dmp2HERfJFjJ6BuDpgjZjg0rGXjPXSYpcQI",
+    "source_sha256": "e9dedb9693c7bc5acd787d4b373ab54806a1d2166f64b99ecf6d187ac7eb8340",
+    "target_digest": "2ca9b7358b632ff2b9483004d94ccf50c138ae9a8517095b528ef81d5504656e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dingying Ma"
+    ],
+    "locator": "arXiv:2611.13582v1, Section 9, p. 16, final paragraph, first sentence, with the general conjecture stated in Section 1, p. 1.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun proposed the general distinct-powers conjecture in Conjecture 4.1 of On permutations of {1, …, n} and related topics, as cited by Ma. Ma proved the finite-group cases n = 4, 5, 6 in Theorems 1.2–1.4 and identified n = 7 as the next unresolved finite-group case. TrureTuring’s MaDistinctPowersSeven.result proves that full seven-element case at the cited revision.",
+    "revision": "622693d0e2b73f1a60924ac07348038ded81a04c",
+    "sha256": "e9dedb9693c7bc5acd787d4b373ab54806a1d2166f64b99ecf6d187ac7eb8340"
+  },
+  "source_digest": "e9dedb9693c7bc5acd787d4b373ab54806a1d2166f64b99ecf6d187ac7eb8340",
+  "sources": {
+    "README.md": {
+      "sha256": "e9dedb9693c7bc5acd787d4b373ab54806a1d2166f64b99ecf6d187ac7eb8340"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.GroupTheory.OrderOfElement\nimport Mathlib.Data.Finset.Card\nimport Mathlib.SetTheory.Cardinal.Finite\n\n/-- Ma's unrestricted seven-element distinct-powers question from Section 9. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type) [Group G] [Finite G] (A : Finset G),\n    A.card = 7 →\n    (∀ (x : G) (k : ℕ), 2 ≤ k → k ≤ 8 → orderOf x ≠ k) →\n    ∃ a : Fin 7 ≃ {x : G // x ∈ A},\n      Function.Injective (fun i : Fin 7 => (a i : G) ^ (i.val + 1))\n",
+    "state": "preparing",
+    "target_digest": "2ca9b7358b632ff2b9483004d94ccf50c138ae9a8517095b528ef81d5504656e"
+  },
+  "target_id": "proposition"
+}
